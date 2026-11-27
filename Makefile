@@ -10,10 +10,10 @@
 # - make help           ; show help message (default)
 # 
 # Variables that can be overwritten by command line arguments '?='
-IMAGE ?= mysql-demo-image:latest
-CONTAINER ?= mysql-demo-container
+IMAGE ?= freerider-db-image:latest
+CONTAINER ?= freerider-db-container
 # 
-# DOCKER_BUILDKIT = DOCKER_BUILDKIT=0     # 0 (build) or 1 (buildx)
+DOCKER_BUILDKIT = DOCKER_BUILDKIT=0     # 0 (build) or 1 (buildx)
 # MAKEFLAGS += --no-print-directory       # disable msg when make enters sub-dir
 
 # first goal hit when 'make' is called with no goal provided as argument

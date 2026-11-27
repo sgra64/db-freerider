@@ -1,14 +1,16 @@
 {
   "sqltools.connections": [
     {
-      "name": "mysql-demo-container",
+      "name": "mysqld-container",
       "driver": "MySQL",
       "previewLimit": 50,
       "server": "127.0.0.1",
       "port": 3306,
-      "database": "demo_DB",
+      "database": "",
       "username": "root",
       "password": ""
     }
-  ]
+  ],
+  // avoid opening new tabs for result tables
+  "sqltools.results.reuseTabs": "connection"
 }
