@@ -3,6 +3,8 @@
 -- - "Give me 160 product records."
 -- - "Give me 250 orders with one to five order items of the customers and products you gave me before."
 
+USE ECOMMERCE_DB;
+
 -- load complete data set as one transaction
 START TRANSACTION;
 
