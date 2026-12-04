@@ -9,6 +9,15 @@
       "database": "",
       "username": "root",
       "password": ""
+    // }, {
+    //   "name": "freerider-db",
+    //   "driver": "MySQL",
+    //   "previewLimit": 50,
+    //   "server": "127.0.0.1",
+    //   "port": 3306,
+    //   "database": "FREERIDER_DB",
+    //   "username": "root",
+    //   "password": ""
     }
   ],
   // avoid opening new tabs for result tables

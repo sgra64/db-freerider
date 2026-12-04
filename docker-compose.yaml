@@ -1,20 +1,28 @@
+# Container arrangement ("services") for the freerider vehicle
+# reservation system.
+name: freerider
+# 
 services:
-  mysql-demo-db:
+# 
+  # 'mysqld' container with the 'FREERIDER_DB' database.
+  freerider-db:
+    container_name: db-container
     build:
       context: .
       dockerfile: Dockerfile
-    image: mysql-demo-image:latest
-    container_name: mysql-demo-container
+    image: freerider-db-image:latest
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: 
-      MYSQL_DATABASE: demo_DB
+      MYSQL_DATABASE: FREERIDER_DB
     ports:
       - "3306:3306"
-#     volumes:
-#       - mysql_data:/var/lib/mysql
-# volumes:
-#   mysql_data:
+    volumes:
+      - freerider-db-vol:/var/lib/mysql
+
+# Volume that contains the 'FREERIDER_DB'.
+volumes:
+  freerider-db-vol:
 
 # freerider-db:
   # environment:

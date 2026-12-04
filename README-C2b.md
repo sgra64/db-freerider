@@ -17,7 +17,9 @@ Steps:
 
 - C2(b).5: [Move Database Data into *Volume*](#c2b5-move-database-data-into-volume)
 
-- C2(b).6: [System Perspective of the *FREERIDER_DB* Database](#c2b6-system-perspective-of-the-freerider_db-database)
+- C2(b).6: [Container-Control: *docker-compose*](#c2b6-container-control-docker-compose)
+
+- C2(b).7: [System Perspective of the *FREERIDER_DB* Database](#c2b7-system-perspective-of-the-freerider_db-database)
 
 
 
@@ -731,9 +733,6 @@ docker run --name freerider-db-container \
 ```
 
 
-
-
-
 Test that the database *FREERIDER_DB* is present with tables:
 
 ```sh
@@ -802,7 +801,110 @@ no data being lost.
 
 &nbsp;
 ---
-### C2(b).6 System Perspective of the *FREERIDER_DB* Database
+### C2(b).6 Container-Control: *docker-compose*
+
+*Docker-compose* is a command-line tool for defining and running multi-container
+arrangements using a single *YAML* configuration file, typically named
+*compose.yaml* or [*docker-compose.yml*](docker-compose.yml):
+
+```yaml
+# Container arrangement ("services") for the freerider vehicle
+# reservation system.
+name: freerider
+# 
+services:
+# 
+  # 'mysqld' container with the 'FREERIDER_DB' database.
+  freerider-db:
+    container_name: db-container
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: freerider-db-image:latest
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 
+      MYSQL_DATABASE: FREERIDER_DB
+    ports:
+      - "3306:3306"
+    volumes:
+      - freerider-db-vol:/var/lib/mysql
+
+# Volume that contains the 'FREERIDER_DB'.
+volumes:
+  freerider-db-vol:
+```
+
+Instead of starting individual containers with multiple docker commands and
+wiring networks or storage volumes manually, a central file is used to declare
+the entire arrangement and manage its lifecycle with simple commands.
+
+The *.yaml* description defines the build-process of the container image
+and the container and controls the
+[*container startup-order*](https://docs.docker.com/compose/how-tos/startup-order/)
+of containers.
+
+*Docker-compose CLI*:
+
+- [*https://docs.docker.com/reference/cli/docker/compose*](https://docs.docker.com/reference/cli/docker/compose).
+
+
+Test *docker-compose* is installed and on the *PATH*:
+
+```sh
+docker-compose --version
+```
+```
+Docker Compose version v5.7.0
+```
+
+If this is not working, make sure the Docker installation directory is
+on the *PATH*:
+
+```sh
+# Docker installation directory
+export DOCKER_HOME="/c/Program Files/Docker/Docker"
+export PATH="${PATH}:${DOCKER_HOME}/resources/bin"
+```
+
+*Docker-compose* provides control operations, also called *"lifecycle"*
+operations:
+
+```sh
+# build, create and start-up all containers (in order)
+docker-compose up -d
+
+# stop all containers (in order)
+docker-compose stop
+
+# remove all containers (must be stopped)
+docker-compose rm
+
+# stops and removes containers and networks (-v also deletes volumes)
+docker-compose down
+
+
+# 'log-into' the database
+docker exec -it db-container mysql -u root FREERIDER_DB
+
+# data-load into the database
+cat db-freerider-data.sql | docker exec -i db-container mysql -u root
+
+
+# further commands
+docker-compose ps           # shows running containers and status for the project
+docker-compose logs -f      # streams live logs from all services (or append a service name to filter)
+docker-compose exec <container> bash    # opens an interactive shell inside a running service container
+```
+
+Other containers can be added to the arrangement such as for *endpoint services*.
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+&nbsp;
+---
+### C2(b).7 System Perspective of the *FREERIDER_DB* Database
 
 While *"logical architecture"* describes
 
